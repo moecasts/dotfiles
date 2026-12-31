@@ -1,9 +1,13 @@
 return {
   {
-    'yelog/i18n.nvim',
+    'ibhagwan/fzf-lua',
+    lazy = true,
+  },
+  {
+    'moecasts/i18n.nvim',
+    branch = 'perf/json-single-pass-index',
     event = 'VeryLazy',
     dependencies = {
-      'ibhagwan/fzf-lua',
       'nvim-treesitter/nvim-treesitter',
     },
     config = function()

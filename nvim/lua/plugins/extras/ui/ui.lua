@@ -151,6 +151,7 @@ return {
   -- colorizer
   {
     'catgoose/nvim-colorizer.lua',
+    event = 'BufReadPost',
     config = function()
       require('colorizer').setup()
     end,
@@ -159,6 +160,7 @@ return {
   -- icons
   {
     'nvim-web-devicons',
+    lazy = true,
     config = function()
       require('nvim-web-devicons').setup({
         override = {

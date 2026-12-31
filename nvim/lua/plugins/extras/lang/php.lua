@@ -32,11 +32,13 @@ return {
   {
     'williamboman/mason.nvim',
     opts = {
-      ensure_installed = {
-        'pint',
-        'phpcs',
-        'php-cs-fixer',
-      },
+      ensure_installed = vim.list_extend(
+        vim.fn.executable('composer') == 1 and { 'pint' } or {},
+        {
+          'phpcs',
+          'php-cs-fixer',
+        }
+      ),
     },
   },
 

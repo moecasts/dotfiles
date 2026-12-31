@@ -1,7 +1,7 @@
 return {
   {
     'windwp/nvim-ts-autotag',
-    event = { 'BufReadPre', 'BufNewFile' },
+    event = 'VeryLazy',
     dependencies = {
       'nvim-treesitter/nvim-treesitter',
     },

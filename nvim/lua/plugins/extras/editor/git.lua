@@ -2,14 +2,10 @@ return {
   -- lazygit
   {
     'kdheepak/lazygit.nvim',
-    event = 'VeryLazy',
-    config = function()
-      local function map(mode, l, r, desc)
-        vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
-      end
-
-      map('n', '<leader>gg', ':LazyGit<CR>', 'LazyGit')
-    end,
+    cmd = 'LazyGit',
+    keys = {
+      { '<leader>gg', '<cmd>LazyGit<cr>', desc = 'LazyGit' },
+    },
   },
 
   -- git conflicts
@@ -24,7 +20,7 @@ return {
   -- git signs
   {
     'lewis6991/gitsigns.nvim',
-    event = { 'BufReadPre', 'BufNewFile' },
+    event = 'VeryLazy',
     opts = {
       signs = {
         add = { text = '▎' },

@@ -1,11 +1,24 @@
 return {
   {
     'nvim-neo-tree/neo-tree.nvim',
-    lazy = false,
     cmd = 'Neotree',
     keys = {
       { '<leader>n', '<cmd>Neotree toggle<cr>', desc = 'NeoTree' },
     },
+    init = function()
+      vim.api.nvim_create_autocmd('BufEnter', {
+        group = vim.api.nvim_create_augroup('neotree_start_dir', { clear = true }),
+        once = true,
+        callback = function()
+          if vim.fn.argc(-1) == 1 then
+            local arg = vim.fn.argv(0)
+            if type(arg) == 'string' and vim.fn.isdirectory(arg) == 1 then
+              require('neo-tree')
+            end
+          end
+        end,
+      })
+    end,
     dependencies = {
       'nvim-lua/plenary.nvim',
       'MunifTanjim/nui.nvim',

@@ -2,7 +2,7 @@ return {
   -- LSP Configuration
   {
     'neovim/nvim-lspconfig',
-    event = { 'BufReadPre', 'BufReadPost', 'BufWritePost', 'BufNewFile' },
+    event = 'VeryLazy',
     dependencies = {
       'mason.nvim',
       { 'williamboman/mason-lspconfig.nvim', config = function() end },

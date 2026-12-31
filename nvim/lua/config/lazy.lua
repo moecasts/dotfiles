@@ -49,7 +49,7 @@ require('lazy').setup({
   install = { colorscheme = { 'nord' } },
   -- automatically check for plugin updates
   checker = {
-    enabled = true,
+    enabled = false,
     frequency = 86400,
     notify = false,
   },
